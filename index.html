@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poyraz Sınav Takip Asistanı - 2026 YKS Konu Takibi</title>
+    
+    <!-- SEO Meta Etiketleri -->
+    <meta name="description" content="Poyraz Sınav Takip Asistanı, YKS 2026'ya hazırlanan öğrenciler için geliştirilmiş ücretsiz ve reklamsız bir TYT-AYT konu takip, sayaç ve motivasyon aracıdır. Ders programınızı oluşturun, ilerlemenizi takip edin ve internetsiz kullanın.">
+    <meta name="keywords" content="YKS 2026, TYT konu takibi, AYT konu takibi, YKS sayaç, ders çalışma programı, YKS hazırlık, Poyraz Sınav, ücretsiz YKS, reklamsız YKS, konu takip çizelgesi, YKS kaç gün kaldı">
+    <meta name="author" content="Poyraz Sınav Takip Asistanı">
+
+    <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiUG95cmF6IFPEsW5hdiBUYWtpcCBBc2lzdGFuxLEiLCJzaG9ydF9uYW1lIjoiUG95cmF6IFlLUyIsImRlc2NyaXB0aW9uIjoiWUtTIDIwMjYgacOnaW4gw7ZjcmV0c2l6IHZlIHJla2xhbcSxeiBUWVQtQVlUIGtvbnUgdGFraXAsIHNheWHDpyB2ZSBtb3RpdmFzeW9uIGFyYWPEsS4iLCJzdGFydF91cmwiOiIuIiwic3RhbmRhbG9uZSI6ImRpc3BsYXkiLCJiYWNrZ3JvdW5kX2NvbG9yIjoiIzBhMGEwZiIsInRoZW1lX2NvbG9yIjoiIzEzMTMxYSIsIm9yaWVudGF0aW9uIjoicG9ydHJhaXQtcHJpbWFyeSIsImljb25zIjpbeyJzcmMiOiJkYXRhOmltYWdlL3N2Zyt4bWw7YmFzZTY0,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48dGV4dCB5PSIuOWVtIiBmb250LXNpemU9IjkwIj7wn5SFPC90ZXh0Pjwvc3ZnPg==","type":"image/svg+xml","sizes":"192x192"}]}">
+    <meta name="theme-color" content="#13131a"/>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --bg-1: #0D1117; --bg-2: rgba(22, 27, 34, 0.7); --bg-3: rgba(35, 41, 49, 0.7); --text-1: #E6EDF3; --text-2: #8B949E; --text-3: #6E7681;
+            --blue: #58A6FF; --purple: #BC8CFF; --pink: #FF7B72; --green: #3FB950; --orange: #FFA657; --border: rgba(139, 148, 158, 0.3);
+            --shadow: rgba(0, 0, 0, 0.4); --red: #F85149;
+        }
+
+        [data-theme="light"] {
+            --bg-1: #F5F7FA; --bg-2: rgba(255, 255, 255, 0.7); --bg-3: rgba(240, 242, 245, 0.7); --text-1: #24292F; --text-2: #57606A; --text-3: #6E7681;
+            --border: rgba(87, 96, 106, 0.2);
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        @keyframes animateAurora { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-1); color: var(--text-1); line-height: 1.6; overflow-x: hidden; }
+        
+        .aurora-bg { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: -1; background: radial-gradient(ellipse at 10% 20%, var(--blue) 0%, transparent 50%), radial-gradient(ellipse at 80% 10%, var(--purple) 0%, transparent 50%), radial-gradient(ellipse at 30% 90%, var(--pink) 0%, transparent 50%), radial-gradient(ellipse at 90% 85%, var(--green) 0%, transparent 50%); background-size: 250% 250%; animation: animateAurora 30s ease infinite alternate; opacity: 0.2; }
+
+        .container { max-width: 1400px; margin: 0 auto; padding: 2rem 1.5rem; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1.5rem; }
+        .header h1 { font-size: 2.2rem; font-weight: 800; color: var(--text-1); }
+        .header-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+        
+        .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem; border: 1px solid transparent; border-radius: 0.75rem; cursor: pointer; font-weight: 600; font-size: 0.9rem; transition: all 0.3s ease; background-color: var(--bg-3); backdrop-filter: blur(10px); color: var(--text-1); border-color: var(--border); text-decoration: none; }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 4px 20px var(--shadow); border-color: var(--purple); }
+        
+        .theme-switch { display: flex; background: var(--bg-3); border-radius: 2rem; padding: 0.25rem; border: 1px solid var(--border); }
+        .theme-btn { padding: 0.5rem; border: none; background: transparent; color: var(--text-2); border-radius: 50%; cursor: pointer; font-weight: 600; font-size: 1rem; transition: all 0.3s; line-height: 1; }
+        .theme-btn.active { background: var(--purple); color: white; }
+        
+        .stats-grid, .subjects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+        .stats-grid { margin-bottom: 3rem; }
+
+        .stat-card, .subject-card { background: var(--bg-2); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 1.25rem; padding: 1.5rem; position: relative; overflow: hidden; transition: all 0.3s ease; box-shadow: 0 4px 15px transparent; }
+        .stat-card:hover, .subject-card:hover { transform: translateY(-5px); box-shadow: 0 8px 30px var(--shadow); border-color: var(--purple); }
+        
+        .stat-title { font-size: 0.875rem; font-weight: 600; color: var(--text-2); text-transform: uppercase; margin-bottom: 1rem; }
+        .stat-value { font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem; color: var(--text-1); }
+        .stat-desc { color: var(--text-3); font-size: 0.875rem; }
+        
+        .progress-bar { margin-top: 1rem; height: 8px; background: var(--bg-3); border-radius: 4px; overflow: hidden; }
+        .progress-fill { height: 100%; transition: width 0.5s ease; border-radius: 4px; }
+        .stat-card.tyt .progress-fill { background: linear-gradient(90deg, #58A6FF, #7E87FF); }
+        .stat-card.ayt .progress-fill { background: linear-gradient(90deg, #FF7B72, #BC8CFF); }
+        .stat-card.general .progress-fill { background: linear-gradient(90deg, #3FB950, #FFA657); }
+        
+        .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+        .countdown-item { text-align: center; }
+        .countdown-number { font-size: 2rem; font-weight: 800; color: var(--orange); }
+        .countdown-label { font-size: 0.75rem; color: var(--text-3); text-transform: uppercase; margin-top: 0.25rem; }
+        .exam-dates { font-size: 0.8rem; color: var(--text-3); margin-top: 1rem; text-align: center; }
+        
+        .section-selector { display: flex; gap: 1rem; margin: 2rem auto 3rem; background: var(--bg-2); padding: 0.75rem; border-radius: 1rem; border: 1px solid var(--border); justify-content: center; flex-wrap: wrap; backdrop-filter: blur(10px); }
+        .section-btn { padding: 0.75rem 1.5rem; font-size: 1rem; font-weight: 600; border: none; border-radius: 0.75rem; background: transparent; color: var(--text-2); cursor: pointer; transition: all 0.3s ease; }
+        .section-btn.active { color: white; background: linear-gradient(135deg, var(--blue), var(--purple)); box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); }
+        
+        .section-title { font-size: 1.75rem; font-weight: 700; margin-bottom: 2rem; border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; }
+        
+        .subject-header { padding: 0.5rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; }
+        .subject-name { font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; gap: 0.75rem; }
+        .subject-progress { font-size: 0.875rem; color: var(--text-3); background: var(--bg-1); padding: 0.25rem 0.75rem; border-radius: 1rem; font-weight: 600; }
+        .topics-list { padding-top: 1rem; max-height: 0; overflow: hidden; transition: max-height 0.5s ease-in-out; }
+        .subject-card.open .topics-list { max-height: 500px; overflow-y: auto; }
+        
+        .topic-item { display: flex; align-items: center; gap: 1rem; padding: 0.75rem; border-radius: 0.5rem; margin-bottom: 0.5rem; transition: background 0.3s; cursor: pointer; }
+        .topic-item:hover { background: var(--bg-3); }
+        .topic-item input[type="checkbox"] { width: 18px; height: 18px; pointer-events: none; accent-color: var(--purple); }
+        .topic-label { flex: 1; font-weight: 500; }
+        .topic-item.completed .topic-label { text-decoration: line-through; opacity: 0.6; }
+        .topic-item.selected-for-edit { background: rgba(88, 166, 255, 0.3); border: 1px solid var(--blue); }
+
+        .modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(10, 10, 10, 0.5); backdrop-filter: blur(8px); z-index: 1000; align-items: center; justify-content: center; padding: 1rem; animation: fadeIn 0.3s; }
+        .modal.active { display: flex; }
+        .modal-content { background: var(--bg-2); border: 1px solid var(--border); border-radius: 1.5rem; padding: 2rem; max-width: 700px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 40px var(--shadow); }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
+        .modal-title { font-size: 1.5rem; font-weight: 700; }
+        .modal-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-2); transition: all 0.3s; }
+        .modal-close:hover { color: var(--text-1); }
+        .modal-body { line-height: 1.8; }
+        .modal-body h3 { margin-top: 1.5rem; margin-bottom: 0.5rem; color: var(--blue); }
+        .modal-body p, .modal-body li { color: var(--text-2); }
+        .modal-body strong { color: var(--text-1); }
+        .modal-body ul, .modal-body ol { list-style-position: inside; padding-left: 1rem; }
+        
+        .accordion-item { border-bottom: 1px solid var(--border); }
+        .accordion-header { padding: 1rem; cursor: pointer; font-weight: 600; display: flex; justify-content: space-between; align-items: center; transition: background 0.2s; }
+        .accordion-header:hover { background: var(--bg-3); }
+        .accordion-header::after { content: '+'; font-size: 1.5rem; transition: transform 0.3s; }
+        .accordion-item.active .accordion-header::after { transform: rotate(45deg); }
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
+        .accordion-content-inner { padding: 1rem; }
+        .accordion-item.active .accordion-content { max-height: 500px; }
+        
+        footer { text-align: center; margin-top: 4rem; padding: 2rem; border-top: 1px solid var(--border); color: var(--text-3); font-size: 0.9rem; }
+        .footer-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+        footer p { margin-bottom: 0.5rem; }
+
+        .edit-mode-bar { position: fixed; bottom: -100px; left: 50%; transform: translateX(-50%); width: calc(100% - 2rem); max-width: 500px; background: var(--bg-2); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 1rem; padding: 1rem; box-shadow: 0 -5px 30px var(--shadow); display: flex; justify-content: center; gap: 1rem; transition: bottom 0.4s ease-in-out; z-index: 999; }
+        .edit-mode-bar.visible { bottom: 1rem; }
+        .edit-mode-bar .btn-danger { background-color: var(--red); color: white; }
+        .edit-mode-bar .btn-danger:hover { border-color: var(--red); }
+        
+        @media (max-width: 768px) { .header h1 { font-size: 1.75rem; } .stats-grid, .subjects-grid { grid-template-columns: 1fr; } .countdown-grid { grid-template-columns: repeat(2, 1fr); } }
+        
+        ::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-track { background: transparent; } ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; } ::-webkit-scrollbar-thumb:hover { background: var(--text-3); }
+    </style>
+</head>
+<body>
+    <div class="aurora-bg"></div>
+    <div class="container">
+        <header class="header">
+            <div>
+                <h1>🐾 Poyraz Sınav Takip Asistanı</h1>
+                <p style="color: var(--text-2); margin-top: 0.5rem;">YKS 2026 yolculuğunda kişisel rehberin</p>
+            </div>
+            <div class="header-actions">
+                <a href="https://ruyazeka.com" target="_blank" rel="noopener noreferrer" class="btn">
+                    ✨
+                    <span>Rüya Zeka</span>
+                </a>
+                <button class="btn" id="aboutBtn">💡 Hakkında</button>
+                <button class="btn" id="howToUseBtn">🛠️ Nasıl Kullanılır?</button>
+                <button class="btn" id="motivationBtn">💖 Rehberlik</button>
+                <div class="theme-switch">
+                    <button class="theme-btn active" data-theme="dark">🌙</button>
+                    <button class="theme-btn" data-theme="light">☀️</button>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- Stats -->
+            <div class="stats-grid">
+                 <div class="stat-card countdown">
+                    <div class="stat-title">⏰ YKS 2026'ya Kalan Süre</div>
+                    <div class="countdown-grid">
+                        <div class="countdown-item"><div class="countdown-number" id="days">0</div><div class="countdown-label">Gün</div></div>
+                        <div class="countdown-item"><div class="countdown-number" id="hours">0</div><div class="countdown-label">Saat</div></div>
+                        <div class="countdown-item"><div class="countdown-number" id="minutes">0</div><div class="countdown-label">Dk</div></div>
+                        <div class="countdown-item"><div class="countdown-number" id="seconds">0</div><div class="countdown-label">Sn</div></div>
+                    </div>
+                    <div class="exam-dates">
+                        TYT: 20 Haziran 2026 | AYT & YDT: 21 Haziran 2026
+                    </div>
+                </div>
+                <div class="stat-card tyt">
+                    <div class="stat-title">📘 TYT İlerlemesi</div>
+                    <div class="stat-value" id="tytPercent">0%</div>
+                    <div class="stat-desc"><span id="tytCompleted">0</span> / <span id="tytTotal">0</span> konu tamamlandı</div>
+                    <div class="progress-bar"><div class="progress-fill" id="tytProgressBar"></div></div>
+                </div>
+                <div class="stat-card ayt">
+                    <div class="stat-title">📕 AYT İlerlemesi</div>
+                    <div class="stat-value" id="aytPercent">0%</div>
+                    <div class="stat-desc"><span id="aytCompleted">0</span> / <span id="aytTotal">0</span> konu tamamlandı</div>
+                    <div class="progress-bar"><div class="progress-fill" id="aytProgressBar"></div></div>
+                </div>
+                <div class="stat-card general">
+                    <div class="stat-title">🏆 Genel İlerleme</div>
+                    <div class="stat-value" id="generalPercent">0%</div>
+                    <div class="stat-desc"><span id="generalCompleted">0</span> / <span id="generalTotal">0</span> konu tamamlandı</div>
+                    <div class="progress-bar"><div class="progress-fill" id="generalProgressBar"></div></div>
+                </div>
+            </div>
+
+            <!-- Section Selector -->
+            <div class="section-selector" id="sectionSelector">
+                <button class="section-btn" data-section="sayisal">Sayısal</button>
+                <button class="section-btn" data-section="esitagirlik">Eşit Ağırlık</button>
+                <button class="section-btn" data-section="sozel">Sözel</button>
+            </div>
+            
+            <!-- Konu İçerikleri -->
+            <div id="subjects-container">
+                <div style="margin-bottom: 3rem;">
+                    <h2 class="section-title" style="color: var(--blue);">📘 TYT Konuları</h2>
+                    <div class="subjects-grid" id="tytSubjects"></div>
+                </div>
+                <div>
+                    <h2 class="section-title" style="color: var(--pink);">📕 AYT Konuları</h2>
+                    <div class="subjects-grid" id="aytSubjects"></div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <div class="footer-actions">
+                <button class="btn" id="editBtn">📝 Düzenle</button>
+                <button class="btn" id="exportBtn">💾 Yedekle</button>
+                <button class="btn" id="importBtn">📥 Yükle</button>
+                <button class="btn" id="downloadBtn">💻 İndir</button>
+                <button class="btn" id="resetBtn">🔄 Sıfırla</button>
+            </div>
+            <p>Poyraz Sınav Takip Asistanı © 2026</p>
+            <p>Tüm YKS 2026 adaylarına başarılar dileriz!</p>
+        </footer>
+    </div>
+
+    <!-- Edit Mode Bar -->
+    <div class="edit-mode-bar" id="editModeBar">
+        <button class="btn btn-danger" id="resetSelectedBtn">🗑️ Seçilenleri Sıfırla</button>
+        <button class="btn" id="cancelEditBtn">❌ İptal</button>
+    </div>
+
+    <!-- Genel Modal -->
+    <div class="modal" id="infoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="infoModalTitle"></h3>
+                <button class="modal-close" id="infoModalClose">✕</button>
+            </div>
+            <div class="modal-body" id="infoModalBody"></div>
+        </div>
+    </div>
+    
+    <input type="file" id="importFile" accept=".json" style="display: none;">
+    
+    <script>
+        // Data and State
+        const examData = {
+            tyt: [
+                { id: 'tyt-turkce', name: 'Türkçe', icon: '📝', topics: ['Sözcükte Anlam', 'Cümlede Anlam', 'Paragraf', 'Ses Bilgisi', 'Yazım Kuralları', 'Noktalama İşaretleri', 'Sözcükte Yapı', 'Sözcük Türleri', 'Fiiller', 'Sözcük Grupları', 'Cümlenin Ögeleri', 'Cümle Türleri', 'Anlatım Bozuklukları'] },
+                { id: 'tyt-matematik', name: 'Matematik', icon: '🔢', topics: ['Temel Kavramlar', 'Sayı Basamakları', 'Bölme ve Bölünebilme', 'EBOB - EKOK', 'Rasyonel Sayılar', 'Basit Eşitsizlikler', 'Mutlak Değer', 'Üslü Sayılar', 'Köklü Sayılar', 'Çarpanlara Ayırma', 'Oran - Orantı', 'Denklem Çözme', 'Problemler', 'Kümeler', 'Mantık', 'Fonksiyonlar', 'Polinomlar', 'Permütasyon', 'Kombinasyon', 'Binom', 'Olasılık', 'Veri - İstatistik'] },
+                { id: 'tyt-geometri', name: 'Geometri', icon: '📐', topics: ['Temel Kavramlar', 'Doğruda Açılar', 'Üçgende Açılar', 'Özel Üçgenler', 'Üçgende Alan', 'Açıortay', 'Kenarortay', 'Üçgende Benzerlik', 'Üçgende Açı-Kenar Bağıntıları', 'Çokgenler', 'Özel Dörtgenler', 'Çember ve Daire', 'Analitik Geometri', 'Katı Cisimler'] },
+                { id: 'tyt-tarih', name: 'Tarih', icon: '🏛️', topics: ['Tarih ve Zaman', 'İnsanlığın İlk Dönemleri', 'Orta Çağ\'da Dünya', 'İlk ve Orta Çağlarda Türk Dünyası', 'İslam Medeniyetinin Doğuşu', 'Türklerin İslamiyet\'i Kabulü ve İlk Türk-İslam Devletleri', 'Yerleşme ve Devletleşme Sürecinde Selçuklu Türkiyesi', 'Beylikten Devlete Osmanlı Siyaseti', 'Dünya Gücü Osmanlı', 'Değişen Dünya Dengeleri Karşısında Osmanlı Siyaseti', 'Uluslararası İlişkilerde Denge Stratejisi', 'Devrimler Çağında Değişen Devlet-Toplum İlişkileri', 'Milli Mücadele', 'Atatürkçülük ve Türk İnkılabı'] },
+                { id: 'tyt-cografya', name: 'Coğrafya', icon: '🌍', topics: ['Doğa ve İnsan', 'Dünya\'nın Şekli ve Hareketleri', 'Coğrafi Konum', 'Harita Bilgisi', 'Atmosfer ve Sıcaklık', 'İklim Tipleri', 'Basınç ve Rüzgarlar', 'Nemlilik ve Yağış', 'İç ve Dış Kuvvetler', 'Su, Toprak, Bitki Varlığı', 'Nüfus ve Yerleşme', 'Göç', 'Ekonomik Faaliyetler', 'Bölgeler ve Ülkeler', 'Doğal Afetler ve Çevre Sorunları'] },
+                { id: 'tyt-felsefe', name: 'Felsefe', icon: '🤔', topics: ['Felsefeyi Tanıma', 'Felsefe ile Düşünme', 'Varlık Felsefesi (Ontoloji)', 'Bilgi Felsefesi (Epistemoloji)', 'Bilim Felsefesi', 'Ahlak Felsefesi (Etik)', 'Din Felsefesi', 'Siyaset Felsefesi', 'Sanat Felsefesi (Estetik)'] },
+                { id: 'tyt-din', name: 'Din Kültürü ve Ahlak Bilgisi', icon: '☪️', topics: ['Bilgi ve İnanç', 'Din ve İslam', 'İslam ve İbadet', 'Ahlaki Tutum ve Davranışlar', 'Hz. Muhammed\'in Hayatı', 'İslam Düşüncesinde Yorumlar', 'Yaşayan Dinler'] },
+                { id: 'tyt-fizik', name: 'Fizik', icon: '⚛️', topics: ['Fizik Bilimine Giriş', 'Madde ve Özellikleri', 'Hareket ve Kuvvet', 'Enerji', 'Isı, Sıcaklık ve Genleşme', 'Elektrostatik', 'Elektrik Akımı ve Manyetizma', 'Basınç ve Kaldırma Kuvveti', 'Dalgalar', 'Optik'] },
+                { id: 'tyt-kimya', name: 'Kimya', icon: '🧪', topics: ['Kimya Bilimi', 'Atom ve Periyodik Sistem', 'Kimyasal Türler Arası Etkileşimler', 'Maddenin Halleri', 'Kimyanın Temel Kanunları ve Kimyasal Hesaplamalar', 'Karışımlar', 'Asitler, Bazlar ve Tuzlar', 'Kimya Her Yerde'] },
+                { id: 'tyt-biyoloji', name: 'Biyoloji', icon: '🧬', topics: ['Canlıların Ortak Özellikleri', 'Canlıların Temel Bileşenleri', 'Hücre ve Organelleri', 'Hücre Zarından Madde Geçişleri', 'Canlıların Sınıflandırılması', 'Mitoz ve Eşeysiz Üreme', 'Mayoz ve Eşeyli Üreme', 'Kalıtımın Genel İlkeleri', 'Ekosistem Ekolojisi ve Güncel Çevre Sorunları'] }
+            ],
+            ayt: [
+                { id: 'ayt-edebiyat', name: 'Edebiyat', icon: '📖', topics: ['Edebiyat ve Güzel Sanatlar', 'Metinlerin Sınıflandırılması', 'Şiir Bilgisi', 'Söz Sanatları', 'İslamiyet Öncesi Türk Edebiyatı', 'Geçiş Dönemi Türk Edebiyatı', 'Halk Edebiyatı', 'Divan Edebiyatı', 'Edebi Akımlar', 'Tanzimat Dönemi Edebiyatı', 'Servet-i Fünun Edebiyatı', 'Fecr-i Ati Edebiyatı', 'Milli Edebiyat', 'Cumhuriyet Dönemi Edebiyatı'] },
+                { id: 'ayt-tarih1', name: 'Tarih-1', icon: '🏛️', topics: ['Tarih ve Zaman', 'İlk Uygarlıklar', 'İlk Türk Devletleri', 'İslam Tarihi ve Uygarlığı', 'Türk-İslam Devletleri', 'Türkiye Tarihi (11-13. Yüzyıl)', 'Beylikten Devlete Osmanlı', 'Dünya Gücü Osmanlı', 'Arayış Yılları (17. Yüzyıl)', 'Avrupa ve Osmanlı (18. Yüzyıl)', 'En Uzun Yüzyıl (19. Yüzyıl)', 'Milli Mücadele Dönemi', 'Türk İnkılabı', 'Atatürkçülük ve Atatürk İlkeleri'] },
+                { id: 'ayt-cografya1', name: 'Coğrafya-1', icon: '🌍', topics: ['Ekosistem ve Madde Döngüsü', 'Biyoçeşitlilik', 'Nüfus Politikaları', 'Şehirleşme, Sanayi, Göç', 'Ekonomik Faaliyetler', 'Türkiye Ekonomisi (Tarım, Hayvancılık, Sanayi)', 'Doğal Kaynaklar ve Kalkınma', 'Küresel Ortam: Bölgeler ve Ülkeler', 'Uluslararası Örgütler', 'Çevre Sorunları ve Sürdürülebilirlik'] },
+                { id: 'ayt-matematik', name: 'Matematik', icon: '🔢', topics: ['Fonksiyonlar ve Uygulamaları', 'Parabol', 'Fonksiyonlarda Dönüşümler', 'Polinomlar', 'İkinci Dereceden Denklemler', 'Eşitsizlikler', 'Trigonometri', 'Logaritma', 'Diziler', 'Limit ve Süreklilik', 'Türev', 'İntegral', 'Permütasyon, Kombinasyon, Binom, Olasılık'] },
+                { id: 'ayt-geometri', name: 'Geometri', icon: '📐', topics: ['Çember ve Daire', 'Noktanın Analitiği', 'Doğrunun Analitiği', 'Dönüşüm Geometrisi', 'Çemberin Analitiği', 'Katı Cisimler'] },
+                { id: 'ayt-fizik', name: 'Fizik', icon: '⚛️', topics: ['Vektörler', 'Bağıl Hareket', 'Newton\'un Hareket Yasaları', 'Sabit İvmeli Hareket', 'Atışlar', 'İş, Güç ve Enerji', 'İtme ve Momentum', 'Tork ve Denge', 'Kütle Merkezi', 'Basit Makineler', 'Elektriksel Alan ve Potansiyel', 'Paralel Levhalar ve Sığa', 'Manyetik Alan ve Kuvvet', 'Manyetik İndüksiyon ve Alternatif Akım', 'Transformatörler', 'Çembersel Hareket', 'Açısal Momentum', 'Kütle Çekim ve Kepler Yasaları', 'Basit Harmonik Hareket', 'Dalga Mekaniği (Girişim, Kırınım)', 'Elektromanyetik Dalgalar', 'Atom Fiziğine Giriş ve Radyoaktivite', 'Modern Fizik', 'Modern Fiziğin Teknolojideki Uygulamaları'] },
+                { id: 'ayt-kimya', name: 'Kimya', icon: '🧪', topics: ['Modern Atom Teorisi', 'Gazlar', 'Sıvı Çözeltiler', 'Kimyasal Tepkimelerde Enerji', 'Kimyasal Tepkimelerde Hız', 'Kimyasal Tepkimelerde Denge', 'Asit-Baz Dengesi', 'Çözünürlük Dengesi (KÇÇ)', 'Kimya ve Elektrik (Redoks, Piller, Elektroliz)', 'Organik Kimyaya Giriş', 'Hidrokarbonlar', 'Fonksiyonel Gruplar'] },
+                { id: 'ayt-biyoloji', name: 'Biyoloji', icon: '🧬', topics: ['Sinir Sistemi', 'Endokrin Sistem', 'Duyu Organları', 'Destek ve Hareket Sistemi', 'Sindirim Sistemi', 'Dolaşım ve Bağışıklık', 'Solunum Sistemi', 'Boşaltım Sistemi', 'Üreme Sistemi ve Gelişim', 'Komünite ve Popülasyon Ekolojisi', 'Genetik Şifre ve Protein Sentezi', 'Canlılık ve Enerji', 'Bitki Biyolojisi'] },
+                { id: 'ayt-tarih2', name: 'Tarih-2', icon: '🏛️', topics: ['Tarih Bilimi', 'Uygarlığın Doğuşu', 'İlk Türk Devletleri', 'İslam Tarihi', 'Türk-İslam Devletleri', 'Osmanlı Kuruluş ve Yükselme', 'Yeni Çağ Avrupası', 'Osmanlı Duraklama ve Gerileme', 'Yakın Çağ Avrupası', 'Osmanlı Dağılma', '20. YY Başlarında Dünya', 'II. Dünya Savaşı', 'Soğuk Savaş Dönemi', 'Yumuşama ve Sonrası', 'Küreselleşen Dünya'] },
+                { id: 'ayt-cografya2', name: 'Coğrafya-2', icon: '🌍', topics: ['Ekosistem', 'Nüfus ve Yerleşme', 'Ekonomik Faaliyetler', 'Türkiye Coğrafyası', 'Bölgesel Kalkınma Projeleri', 'Ülkeler Coğrafyası', 'Küresel Sorunlar', 'Jeopolitik Konum'] },
+                { id: 'ayt-felsefe', name: 'Felsefe Grubu', icon: '🤔', topics: ['Psikoloji Bilimi', 'Psikolojinin Temel Süreçleri', 'Öğrenme, Bellek, Düşünme', 'Ruh Sağlığı', 'Sosyolojiye Giriş', 'Birey ve Toplum', 'Toplumsal Yapı', 'Toplumsal Değişme', 'Mantığa Giriş', 'Klasik Mantık', 'Mantık ve Dil', 'Sembolik Mantık'] },
+                { id: 'ayt-din', name: 'Din Kültürü (AYT)', icon: '☪️', topics: ['İslam ve Bilim, Estetik, Barış', 'Anadolu\'da İslam', 'Tasavvufi Yorumlar', 'Güncel Dini Meseleler', 'Hint ve Çin Dinleri'] }
+            ]
+        };
+        const sectionSubjects = {
+            sayisal: ['ayt-matematik', 'ayt-geometri', 'ayt-fizik', 'ayt-kimya', 'ayt-biyoloji'],
+            esitagirlik: ['ayt-matematik', 'ayt-geometri', 'ayt-edebiyat', 'ayt-tarih1', 'ayt-cografya1'],
+            sozel: ['ayt-edebiyat', 'ayt-tarih1', 'ayt-cografya1', 'ayt-tarih2', 'ayt-cografya2', 'ayt-felsefe', 'ayt-din']
+        };
+        let progressData = JSON.parse(localStorage.getItem('poyrazYKSProgress')) || {};
+        let currentSection = localStorage.getItem('poyrazYKSSection') || 'sayisal';
+        let isInEditMode = false;
+        let selectedTopics = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            initSection();
+            renderAll();
+            updateAllProgress();
+            const countdownInterval = setInterval(updateCountdown, 1000);
+            updateCountdown(); 
+            initEventListeners();
+        });
+        
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.theme === savedTheme));
+        }
+        
+        function initSection() {
+            document.querySelectorAll('.section-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.section === currentSection));
+        }
+
+        function renderAll() {
+            renderSubjects();
+        }
+
+        function renderSubjects() {
+            const aytSubjects = examData.ayt.filter(subject => sectionSubjects[currentSection].includes(subject.id));
+            renderSubjectList('tyt', examData.tyt, document.getElementById('tytSubjects'));
+            renderSubjectList('ayt', aytSubjects, document.getElementById('aytSubjects'));
+        }
+
+        function renderSubjectList(type, subjects, container) {
+            container.innerHTML = '';
+            subjects.forEach(subject => {
+                const completed = subject.topics.filter((_, i) => progressData[`${subject.id}-${i}`]).length;
+                const total = subject.topics.length;
+                const card = document.createElement('div');
+                card.className = `subject-card ${type}`;
+                card.innerHTML = `
+                    <div class="subject-header">
+                        <div class="subject-name"><span class="subject-icon">${subject.icon}</span><span>${subject.name}</span></div>
+                        <span class="subject-progress">${completed}/${total}</span>
+                    </div>
+                    <div class="topics-list">
+                        ${subject.topics.map((topic, index) => {
+                            const topicId = `${subject.id}-${index}`;
+                            const isCompleted = progressData[topicId] || false;
+                            return `
+                                <div class="topic-item ${isCompleted ? 'completed' : ''}" data-topic-id="${topicId}">
+                                    <input type="checkbox" id="${topicId}" ${isCompleted ? 'checked' : ''}>
+                                    <label class="topic-label" for="${topicId}">${topic}</label>
+                                </div>`;
+                        }).join('')}
+                    </div>`;
+                
+                card.querySelector('.subject-header').addEventListener('click', (e) => {
+                    e.currentTarget.closest('.subject-card').classList.toggle('open');
+                });
+                
+                card.querySelectorAll('.topic-item').forEach(item => {
+                    item.addEventListener('click', () => handleTopicClick(item.dataset.topicId));
+                });
+
+                container.appendChild(card);
+            });
+        }
+        
+        function handleTopicClick(topicId) {
+            if (isInEditMode) {
+                const item = document.querySelector(`[data-topic-id="${topicId}"]`);
+                if (selectedTopics.includes(topicId)) {
+                    selectedTopics = selectedTopics.filter(id => id !== topicId);
+                    item.classList.remove('selected-for-edit');
+                } else {
+                    selectedTopics.push(topicId);
+                    item.classList.add('selected-for-edit');
+                }
+            } else {
+                progressData[topicId] = !progressData[topicId];
+                saveProgress();
+                
+                const item = document.querySelector(`[data-topic-id="${topicId}"]`);
+                item.querySelector('input[type="checkbox"]').checked = progressData[topicId];
+                item.classList.toggle('completed', progressData[topicId]);
+                
+                const subjectCard = item.closest('.subject-card');
+                const subjectId = topicId.split('-').slice(0, -1).join('-');
+                const subjectData = [...examData.tyt, ...examData.ayt].find(s => s.id === subjectId);
+                const completed = subjectData.topics.filter((_, i) => progressData[`${subjectId}-${i}`]).length;
+                subjectCard.querySelector('.subject-progress').textContent = `${completed}/${subjectData.topics.length}`;
+                
+                updateAllProgress();
+            }
+        }
+        
+        function updateAllProgress() {
+            let tytTotal = 0, tytCompleted = 0;
+            examData.tyt.forEach(s => {
+                tytTotal += s.topics.length;
+                s.topics.forEach((_, i) => { if (progressData[`${s.id}-${i}`]) tytCompleted++; });
+            });
+            updateProgressCard('tyt', tytCompleted, tytTotal);
+
+            let aytTotal = 0, aytCompleted = 0;
+            const aytSubjects = examData.ayt.filter(s => sectionSubjects[currentSection].includes(s.id));
+            aytSubjects.forEach(s => {
+                aytTotal += s.topics.length;
+                s.topics.forEach((_, i) => { if (progressData[`${s.id}-${i}`]) aytCompleted++; });
+            });
+            updateProgressCard('ayt', aytCompleted, aytTotal);
+
+            updateProgressCard('general', tytCompleted + aytCompleted, tytTotal + aytTotal);
+        }
+
+        function updateProgressCard(type, completed, total) {
+            const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
+            document.getElementById(`${type}Percent`).textContent = `${percentage}%`;
+            document.getElementById(`${type}Completed`).textContent = completed;
+            document.getElementById(`${type}Total`).textContent = total;
+            document.getElementById(`${type}ProgressBar`).style.width = `${percentage}%`;
+        }
+
+        function updateCountdown() {
+            const examDate = new Date('2026-06-20T10:15:00');
+            const now = new Date();
+            const diff = examDate - now;
+
+            if (diff > 0) {
+                document.getElementById('days').textContent = Math.floor(diff / 86400000);
+                document.getElementById('hours').textContent = Math.floor((diff / 3600000) % 24);
+                document.getElementById('minutes').textContent = Math.floor((diff / 60000) % 60);
+                document.getElementById('seconds').textContent = Math.floor((diff / 1000) % 60);
+            } else {
+                ['days', 'hours', 'minutes', 'seconds'].forEach(id => document.getElementById(id).textContent = '0');
+            }
+        }
+        
+        function toggleEditMode(forceState) {
+            isInEditMode = forceState !== undefined ? forceState : !isInEditMode;
+            document.getElementById('editModeBar').classList.toggle('visible', isInEditMode);
+            if (!isInEditMode) {
+                selectedTopics = [];
+                document.querySelectorAll('.topic-item.selected-for-edit').forEach(item => item.classList.remove('selected-for-edit'));
+            }
+        }
+        
+        function initEventListeners() {
+            document.querySelectorAll('.theme-btn').forEach(btn => btn.addEventListener('click', () => { localStorage.setItem('theme', btn.dataset.theme); initTheme(); }));
+            document.querySelectorAll('.section-btn').forEach(btn => btn.addEventListener('click', () => { currentSection = btn.dataset.section; localStorage.setItem('poyrazYKSSection', currentSection); initSection(); renderAll(); updateAllProgress(); }));
+            document.getElementById('exportBtn').addEventListener('click', exportData);
+            document.getElementById('importBtn').addEventListener('click', () => document.getElementById('importFile').click());
+            document.getElementById('importFile').addEventListener('change', importData);
+            document.getElementById('resetBtn').addEventListener('click', () => { if (confirm('Tüm ilerlemenizi sıfırlamak istediğinizden emin misiniz? Bu işlem geri alınamaz!')) { localStorage.removeItem('poyrazYKSProgress'); location.reload(); } });
+            document.getElementById('downloadBtn').addEventListener('click', () => { const blob = new Blob([document.documentElement.outerHTML], { type: 'text/html' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'poyraz-sinav-takip.html'; a.click(); URL.revokeObjectURL(url); });
+            
+            document.getElementById('editBtn').addEventListener('click', () => toggleEditMode());
+            document.getElementById('cancelEditBtn').addEventListener('click', () => toggleEditMode(false));
+            document.getElementById('resetSelectedBtn').addEventListener('click', () => {
+                if(selectedTopics.length === 0) { alert("Lütfen önce sıfırlamak için konu seçin."); return; }
+                if(confirm(`${selectedTopics.length} adet konunun ilerlemesini sıfırlamak istediğinizden emin misiniz?`)) {
+                    selectedTopics.forEach(topicId => { delete progressData[topicId]; });
+                    saveProgress(); renderAll(); updateAllProgress(); toggleEditMode(false);
+                }
+            });
+
+            document.getElementById('aboutBtn').addEventListener('click', () => showInfoModal('💡 Hakkında', aboutContent));
+            document.getElementById('howToUseBtn').addEventListener('click', () => showInfoModal('🛠️ Nasıl Kullanılır?', howToUseContent));
+            document.getElementById('motivationBtn').addEventListener('click', () => showInfoModal('💖 Rehberlik & Motivasyon', motivationContent));
+            document.getElementById('infoModalClose').addEventListener('click', () => document.getElementById('infoModal').classList.remove('active'));
+        }
+
+        function saveProgress() { localStorage.setItem('poyrazYKSProgress', JSON.stringify(progressData)); }
+        function exportData() { const dataStr = JSON.stringify({ progress: progressData, date: new Date().toISOString() }, null, 2); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([dataStr], { type: 'application/json' })); a.download = `poyraz-yks-yedek-${new Date().toISOString().split('T')[0]}.json`; a.click(); URL.revokeObjectURL(a.href); }
+        function importData(e) { const file = e.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = (event) => { try { const data = JSON.parse(event.target.result); if (data.progress && confirm('Mevcut verilerinizin üzerine yazılacak. Onaylıyor musunuz?')) { progressData = data.progress; saveProgress(); location.reload(); } } catch { alert('Geçersiz dosya formatı!'); } }; reader.readAsText(file); }
+        
+        const aboutContent = `<h3>Poyraz Sınav Takip Asistanı: YKS 2026 Yolculuğunda Dijital Rehberiniz</h3><p>Merhaba geleceğin üniversitelisi! Poyraz, YKS 2026 gibi uzun ve zorlu bir maratonda en büyük destekçin olmak için tasarlanmış, <strong>tamamen ücretsiz ve reklamsız</strong> bir web uygulamasıdır.</p><p>Bu platform, bir öğrencinin ihtiyaç duyabileceği tüm araçları tek bir yerde toplayarak karmaşayı ortadan kaldırmayı ve ders çalışma sürecini daha verimli, düzenli ve motive edici hale getirmeyi amaçlar. Unutma, bu yolda yalnız değilsin!</p><h3>Temel Özellikler</h3><ul><li><strong>Kişiselleştirilmiş Konu Takibi:</strong> Sayısal, Eşit Ağırlık veya Sözel alanını seçerek sadece çözmen gereken derslerin konularını gör, ilerlemeni anlık olarak takip et.</li><li><strong>Çoklu Seçim ve Sıfırlama:</strong> "Düzenle" modu ile birden fazla konuyu seçip ilerlemelerini tek seferde sıfırla.</li><li><strong>Akıllı Geri Sayım Sayacı:</strong> Sınava kalan süreyi görerek zaman yönetimini en iyi şekilde yap.</li><li><strong>Veri Güvenliği ve Yedekleme:</strong> Tüm verilerin sadece senin cihazında saklanır. Basit yedekleme ve geri yükleme sistemi ile ilerlemeni asla kaybetmezsin.</li><li><strong>Çevrimdışı Erişim:</strong> "İndir" butonu ile sitenin bu halini bir HTML dosyası olarak kaydedebilir ve internetin olmadığı yerlerde bile konu takibine devam edebilirsin.</li><li><strong>Motivasyon ve Rehberlik:</strong> Planlı çalışmadan sosyal medya yönetimine, sınav anı taktiklerinden sağlığına dikkat etmeye kadar her konuda rehberlik içerikleri seni bekliyor.</li></ul><p>Bu proje, öğrencilerin başarısına bir katkı sunma amacıyla geliştirilmiştir. Başarılar dileriz!</p>`;
+        const howToUseContent = `<h3>Asistanı En Verimli Nasıl Kullanırsın?</h3><p>Poyraz, kullanım kolaylığı ön planda tutularak tasarlandı. İşte adım adım en iyi şekilde faydalanma rehberi:</p><ol><li><strong>Alanını Seç:</strong> Ana sayfadaki <strong>Sayısal, Eşit Ağırlık, Sözel</strong> butonlarından kendi alanını seç. Bu sayede sadece sana özel AYT dersleri listelenir.</li><li><strong>Konuları İşaretle:</strong> Bitirdiğin bir konuya tıkla ve ilerlemeni kaydet. Konu listesi artık kapanmaz, böylece hızlıca birden çok konuyu işaretleyebilirsin.</li></ol><h3>✨ Yeni: Çoklu Konu Sıfırlama</h3><p>Tekrar etmek istediğin veya yanlışlıkla işaretlediğin konular mı var? Artık toplu halde sıfırlamak çok kolay:</p><ul><li>Sayfanın altındaki <strong>📝 Düzenle</strong> butonuna tıkla.</li><li>Ekranın altında bir aksiyon çubuğu belirecek. Artık "Düzenleme Modu"ndasın.</li><li>İlerlemesini sıfırlamak istediğin tüm konulara tıkla. Seçtiğin konular mavi bir çerçeve ile vurgulanacaktır.</li><li>İşin bittiğinde, alttaki <strong>🗑️ Seçilenleri Sıfırla</strong> butonuna bas. Onay verdikten sonra seçtiğin tüm konuların ilerlemesi sıfırlanır.</li></ul><h3>❗️ Çok Önemli: Yedekleme Sistemi</h3><p>Poyraz, gizliliğine önem verdiği için tüm verilerini <strong>sadece senin kullandığın tarayıcının hafızasında</strong> saklar. Verilerini kaybetmemek için düzenli aralıklarla alttaki <strong>💾 Yedekle</strong> butonuna tıklayarak ilerlemeni bilgisayarına indirmeni şiddetle tavsiye ederiz.</p>`;
+        const motivationContent = `<div class="accordion"><div class="accordion-item"><div class="accordion-header">🎯 Stratejik Ders Çalışma Nasıl Olur?</div><div class="accordion-content"><div class="accordion-content-inner"><p><strong>1. Pomodoro Tekniği:</strong> 25 dakika ders, 5 dakika mola şeklinde çalış. 4 Pomodoro'dan sonra 25-30 dakikalık uzun bir mola ver.</p><p><strong>2. Gerçekçi Hedefler:</strong> "Bugün 10 konu bitireceğim" yerine "Bugün Matematikten 2 konu bitirip 50 soru çözeceğim" gibi ölçülebilir hedefler koy.</p><p><strong>3. Aktif Öğrenme:</strong> Sadece okuma veya dinleme. Not al, kendi kendine anlat, çözümlü soruları önce kendin çözmeye çalış.</p><p><strong>4. Düzenli Tekrar:</strong> Öğrendiğin bir konuyu 1 gün, 1 hafta ve 1 ay sonra tekrar et. Unutmanın en büyük düşmanı düzenli tekrardır.</p></div></div></div><div class="accordion-item"><div class="accordion-header">📵 Sosyal Medya ve Odaklanma</div><div class="accordion-content"><div class="accordion-content-inner"><p><strong>1. Bildirimleri Kapat:</strong> Ders çalışırken telefonunun tüm bildirimlerini kapat. "Sessize Al" değil, ayarlardan tamamen kapat.</p><p><strong>2. Zaman Sınırlaması:</strong> Mola zamanlarında sosyal medyayı bir ödül olarak kullan. "Bu konuyu bitirince 10 dakika bakacağım" de ve bu süreye sadık kal.</p><p><strong>3. Fiziksel Uzaklık:</strong> Çalışma sırasında telefonunu başka bir odaya bırak. Gözünün önünde olmayınca aklına daha az gelir.</p></div></div></div><div class="accordion-item"><div class="accordion-header">⌛ Sınav Anı Yönetimi</div><div class="accordion-content"><div class="accordion-content-inner"><p><strong>1. Turlama Tekniği:</strong> Çözemediğin bir soruyla inatlaşma. Zor gelen soruları işaretleyip bir sonraki soruya geç. Tüm soruları gördükten sonra işaretlediklerine geri dön.</p><p><strong>2. Kodlama Disiplini:</strong> Her sorudan sonra veya her sayfa sonunda optik forma kodlama yap. Tümünü sona bırakmak kaydırma riskini artırır.</p><p><strong>3. Nefes Egzersizi:</strong> Heyecanlandığını hissettiğinde 1 dakika mola ver. 4 saniyede burnundan derin bir nefes al, 4 saniye tut ve 6 saniyede yavaşça ağzından ver.</p></div></div></div><div class="accordion-item"><div class="accordion-header">❤️ Sağlık ve Zindelik</div><div class="accordion-content"><div class="accordion-content-inner"><p><strong>1. Uyku:</strong> Günde 7-8 saat kaliteli uyku, öğrendiklerinin kalıcı hale gelmesi için kritiktir.</p><p><strong>2. Beslenme:</strong> Dengeli beslen. Sınav döneminde ağır, yağlı ve şekerli yiyeceklerden uzak dur. Ceviz, balık, yeşil sebzeler gibi hafızayı güçlendiren gıdalara ağırlık ver.</p><p><strong>3. Hareket:</strong> Bütün gün oturma. Molalarında kısa bir yürüyüş yap, esneme hareketleri yap.</p></div></div></div><div class="accordion-item"><div class="accordion-header">✨ Motivasyon Kaynağı</div><div class="accordion-content"><div class="accordion-content-inner"><p><strong>1. "Neden"ini Hatırla:</strong> Neden bu sınava hazırlanıyorsun? Hedefin ne? Hayalindeki üniversiteyi, bölümü ve mesleği aklına getir.</p><p><strong>2. Kötü Günler Normaldir:</strong> Her günün verimli geçmeyebilir. Önemli olan pes etmeyip ertesi gün yeniden başlamaktır.</p><p><strong>3. Kendini Kıyaslama:</strong> Herkesin öğrenme hızı farklıdır. Senin tek rakibin dünkü sensin.</p><p><strong>4. Küçük Başarıları Kutla:</strong> Bir konuyu bitirdiğinde, bir denemede netini artırdığında kendini takdir et.</p></div></div></div></div>`;
+
+        function showInfoModal(title, content) {
+            document.getElementById('infoModalTitle').textContent = title;
+            document.getElementById('infoModalBody').innerHTML = content;
+            document.getElementById('infoModal').classList.add('active');
+            
+            if (content === motivationContent) {
+                document.querySelectorAll('.accordion-header').forEach(header => {
+                    header.addEventListener('click', () => {
+                        const item = header.parentElement;
+                        const wasActive = item.classList.contains('active');
+                        document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active'));
+                        if (!wasActive) item.classList.add('active');
+                    });
+                });
+            }
+        }
+    </script>
+</body>
+</html>
